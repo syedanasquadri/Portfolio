@@ -129,8 +129,37 @@ startVolunteer($('#vh-demo'), still);
 startDarpan($('#dar-demo'), still);
 startHandbook($('#bvc-demo'), still);
 
-// Reels play in the page. Previews that frame this site block the player, so show the picture there.
-if (window.top !== window) $$('.reel-frame iframe').forEach(f => f.remove());
+// Reels play in the page with Instagram's player. Some networks block Instagram and put another
+// page in its place, so the picture stays on top until the player itself reports in.
+if (window.top === window) {
+  const waiting = new Map();
+  addEventListener('message', e => {
+    if (e.origin !== 'https://www.instagram.com') return;
+    for (const [frame, box] of waiting) if (frame.contentWindow === e.source) {
+      waiting.delete(frame); $('.reel-note', box).textContent = ''; box.classList.add('ready');
+    }
+  });
+  const near = new IntersectionObserver((seen, ob) => seen.forEach(({ isIntersecting, target: box }) => {
+    if (!isIntersecting) return;
+    ob.unobserve(box);
+    const reel = box.closest('[data-reel]'), frame = document.createElement('iframe');
+    frame.title = $('strong', reel).textContent;
+    frame.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
+    frame.allowFullscreen = true; frame.setAttribute('scrolling', 'no');
+    waiting.set(frame, box);
+    const blocked = () => { $('.reel-note', box).textContent = 'This network blocks Instagram, so the video can\'t play here.'; };
+    frame.addEventListener('load', () => {
+      // If we can read the page inside, it is not Instagram's
+      let ours = false;
+      try { ours = !!frame.contentWindow.location.href; } catch {}
+      if (ours) { waiting.delete(frame); frame.remove(); blocked(); }
+    });
+    setTimeout(() => waiting.has(frame) && blocked(), 10000);
+    frame.src = `https://www.instagram.com/reel/${reel.dataset.reel}/embed/`;
+    box.append(frame);
+  }), { rootMargin: '500px' });
+  $$('.reel-frame').forEach(b => near.observe(b));
+}
 
 
 // Campaign rows: one open at a time ----------------------------------------
