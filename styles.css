@@ -102,8 +102,9 @@ h3{font-size:clamp(1.8rem,3vw,2.9rem)}
 .b-bvc .build-in{background:#000;color:#fff}
 .b-bvc .links a{color:var(--gold)}
 .b-bvc img{width:100%;height:auto;border-radius:12px}
-.qr{justify-self:center;width:min(100%,340px);background:#fff;border-radius:18px;padding:22px}
-.qr svg{width:100%;height:auto;color:#1f4468}
+.tiles{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%}
+.tiles li{background:#fff;color:#1f4468;border-radius:16px;padding:clamp(18px,2vw,28px);font-weight:560;font-stretch:108%;font-size:clamp(1.1rem,1.5vw,1.4rem);line-height:1.15;display:grid;gap:clamp(20px,3vw,44px)}
+.tiles svg{width:clamp(38px,4vw,54px);fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
 .flow{width:min(100%,520px);justify-self:center;font:600 24px "Anek Latin",sans-serif}
 .flow .wires path{fill:none;stroke:#231603;stroke-opacity:.3;stroke-width:3}
 .flow .pulse path{fill:none;stroke:#231603;stroke-width:5;stroke-linecap:round;stroke-dasharray:10 110;animation:run 3s linear infinite}
@@ -174,11 +175,21 @@ dt{font-weight:600}dd{margin:0}dd span{display:block;color:var(--ink-2)}
 @media(min-width:960px){.back-grid{grid-template-columns:1fr 1.25fr;gap:88px}.back-intro{position:sticky;top:110px;align-self:start}}
 
 /* contact */
-.contact{background:var(--metal);color:#fff;padding-top:140px;overflow:hidden}
+.contact{background:var(--metal);color:#fff;padding-block:140px 90px;overflow:hidden}
 .contact h2{max-width:17ch;font-size:clamp(2.3rem,5.6vw,5.5rem)}
 .contact .lead{margin-top:26px;color:#cdd5db}
-.contact .links{position:relative;gap:6px 32px}
-.band{height:132px;margin-top:90px;background:url(assets/img/band.svg) center/152px 132px repeat-x}
+.foot{background:var(--metal);color:#fff;overflow:hidden}
+.foot-cols{display:grid;gap:40px;padding-block:72px 56px}
+.foot-say{font-size:clamp(1.3rem,2vw,1.75rem);line-height:1.3;font-weight:500}
+.foot nav{display:grid;justify-items:start;align-content:start}
+.foot nav h2{font-size:1.125rem;font-stretch:100%;font-weight:400;letter-spacing:0;color:#a9b4bd;margin-bottom:8px;max-width:none}
+.foot nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:560;text-decoration:underline transparent 1.5px;text-underline-offset:.3em;transition:text-decoration-color .2s}
+.foot nav a:hover{text-decoration-color:currentColor}
+.foot-name{display:block;text-decoration:none;white-space:nowrap;font-weight:600;font-stretch:118%;font-size:min(10.65vw,10.05rem);line-height:1;letter-spacing:-.045em;color:var(--silver);padding-bottom:.12em;transition:color .25s}
+.foot-name:hover{color:#fff}
+@media(max-width:699px){.foot .foot-page{display:none}.foot-name{font-size:10.45vw}}
+@media(min-width:700px){.foot-cols{grid-template-columns:1.6fr 1fr 1fr}}
+.band{height:132px;background:url(assets/img/band.svg) center/152px 132px repeat-x}
 /* liquid metal button, from ThreeUI */
 .stage{--h:76px;--u:calc(var(--h)/516);--bw:calc(1407*var(--u));--bh:var(--h);--pad:calc(500*var(--u));position:relative;width:calc(var(--bw) + 2*var(--pad));height:calc(var(--bh) + 2*var(--pad));display:grid;place-items:center;margin:-14px 0 -20px calc(var(--pad)*-1)}
 .plate{position:absolute;width:var(--bw);height:var(--bh);border-radius:99px;background:#08090a}
@@ -199,7 +210,6 @@ dt{font-weight:600}dd{margin:0}dd span{display:block;color:var(--ink-2)}
   .videos{padding-block:88px}
   .videos-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 14px}
   .reel strong{font-size:1.2rem}.reel strong+span{font-size:1rem;line-height:1.35}
-  .qr{width:190px;padding:14px;border-radius:14px;justify-self:start}
   .links{gap:2px 24px}
   .hero{height:auto;min-height:100svh}
   .hero-in{justify-content:flex-start;padding-top:96px;padding-bottom:390px}
@@ -210,6 +220,7 @@ dt{font-weight:600}dd{margin:0}dd span{display:block;color:var(--ink-2)}
   .wave-btn{padding:0 16px}
   #wave-status{font-size:.95rem;width:auto}
   .dua-stage,.builds,.fit,.camps,.contact{padding-top:88px}
+  .contact{padding-bottom:56px}.foot-cols{padding-block:52px 40px}
   .builds,.fit,.back{padding-bottom:88px}
   .camp button{grid-template-columns:1fr 24px;gap:6px 16px}.camp .res{grid-row:2;font-size:1.1rem}.camp i{grid-row:span 2}
   .camps{padding-bottom:88px}.back{padding-top:88px}
@@ -237,3 +248,5 @@ dt{font-weight:600}dd{margin:0}dd span{display:block;color:var(--ink-2)}
 /* browsers without WebGL get a flat version of the pattern */
 .hero.no-gl::before{content:"";position:absolute;inset:0;background:url(assets/img/band.svg) 0 0/152px 132px;-webkit-mask:linear-gradient(90deg,transparent 58%,#000 82%);mask:linear-gradient(90deg,transparent 58%,#000 82%);opacity:.8}
 @media(max-width:819px){.hero.no-gl::before{-webkit-mask:linear-gradient(transparent 62%,#000 78%);mask:linear-gradient(transparent 62%,#000 78%)}}
+.tiles small{display:block;font-size:1rem;font-weight:400;font-stretch:100%;line-height:1.3;margin-top:6px;color:#46505a}
+.tiles li{align-content:start}.foot-name{min-height:44px}
