@@ -1,5 +1,8 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { startVolunteer } from './volunteer.js';
+import { startDarpan } from './darpan.js';
+import { startHandbook } from './handbook.js';
 gsap.registerPlugin(ScrollTrigger);
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -11,7 +14,9 @@ import('./hero.js').then(({ startHero }) => {
   const hero = startHero({
     canvas: $('#field'), host: $('.hero'), still,
     onState: ({ alerted, accepted }) => {
-      status.textContent = accepted ? `${alerted} alerted. One said yes.` : `${alerted} nearest donors alerted`;
+      status.textContent = accepted ? 'Donor found! The big white flower said yes.'
+        : alerted === 10 ? 'Asking the 10 nearest donors, shown in red.' : `No reply yet, so it asks 10 more. ${alerted} asked.`;
+      sendBtn.textContent = accepted ? 'Play again' : 'Playing';
     },
   });
   sendBtn.addEventListener('click', hero.send);
@@ -37,7 +42,7 @@ mm.add('(min-width: 960px) and (min-height: 620px) and (prefers-reduced-motion: 
     trigger: '.dua-stage', start: 'top top', end: '+=2400', pin: true,
     onUpdate: s => { show(Math.min(3, Math.floor(s.progress * 4))); gsap.set('.dua-bar i', { scaleY: s.progress }); },
   });
-  const go = steps.map((s, i) => { const f = () => scrollTo({ top: st.start + (st.end - st.start) * (i / 4 + 0.1), behavior: 'smooth' }); s.addEventListener('click', f); return f; });
+  const go = steps.map((s, i) => { const f = () => gsap.to({ y: scrollY }, { y: st.start + (st.end - st.start) * (i / 4 + 0.1), duration: 0.6, ease: 'power2.inOut', onUpdate() { scrollTo(0, this.targets()[0].y); } }); s.addEventListener('click', f); return f; });
   return () => { root.classList.remove('is-live'); steps.forEach((s, i) => { s.classList.remove('on'); s.removeEventListener('click', go[i]); }); gsap.set(shots, { clearProps: 'all' }); };
 });
 
@@ -71,9 +76,45 @@ const menu = open => {
   menuBtn.textContent = open ? 'Close' : 'Menu'; document.documentElement.style.overflow = open ? 'hidden' : '';
 };
 menuBtn.addEventListener('click', () => menu(!nav.classList.contains('open')));
-$$('.nav a').forEach(a => a.addEventListener('click', () => menu(false)));
+$('.nav-name').addEventListener('click', () => menu(false));
 addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { menu(false); menuBtn.focus(); } });
 matchMedia('(min-width: 820px)').addEventListener('change', () => menu(false));
+
+// Links inside the page, and the menu highlight that follows the section on screen
+const secs = $$('[data-sec]'), links = $$('#menu a'), pill = $('.nav-pill');
+let here = '', held = '', ride;
+const mark = id => {
+  const a = links.find(l => l.hash === '#' + id);
+  links.forEach(l => l === a ? l.setAttribute('aria-current', 'true') : l.removeAttribute('aria-current'));
+  if (a) { pill.style.width = a.offsetWidth + 'px'; pill.style.transform = `translateX(${a.offsetLeft}px)`; }
+  pill.style.opacity = a ? 1 : 0; here = id;
+};
+const track = () => {
+  let id = 'top';
+  for (const s of secs) if (s.getBoundingClientRect().top <= innerHeight * 0.4) id = s.dataset.sec;
+  if (held) return;
+  if (id !== here) mark(id);
+};
+const release = () => { ride?.kill(); ride = null; held = ''; track(); };
+const glide = y => {
+  ride?.kill();
+  const at = { y: scrollY }, to = Math.min(y, document.documentElement.scrollHeight - innerHeight);
+  ride = gsap.to(at, { y: to, duration: still ? 0 : Math.min(1.3, 0.5 + Math.abs(to - scrollY) / 6000), ease: 'power3.inOut', onUpdate: () => scrollTo(0, at.y), onComplete: release });
+};
+// Wheel, touch or keys take over from a menu scroll at once
+['wheel', 'touchstart', 'keydown'].forEach(n => addEventListener(n, () => held && release(), { passive: true }));
+addEventListener('scroll', track, { passive: true });
+$$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+  const id = a.hash.slice(1), to = document.getElementById(id);
+  if (!to || e.metaKey || e.ctrlKey || e.shiftKey) return;
+  e.preventDefault();
+  if (a.closest('#menu')) menu(false);
+  held = id; mark(id); glide(id === 'top' ? 0 : to.getBoundingClientRect().top + scrollY);
+  if (a.matches('.skip')) { to.tabIndex = -1; to.focus({ preventScroll: true }); }
+  try { history.replaceState(null, '', a.hash); } catch {}
+}));
+const remark = () => here && mark(here);
+addEventListener('resize', remark); document.fonts.ready.then(remark); track();
 
 // Stacked builds: the covered card steps back as the next one arrives -------
 mm.add('(min-width: 960px) and (min-height: 700px) and (prefers-reduced-motion: no-preference)', () => {
@@ -83,6 +124,20 @@ mm.add('(min-width: 960px) and (min-height: 700px) and (prefers-reduced-motion: 
     scrollTrigger: { trigger: cards[i + 1], start: 'top 90%', end: 'top 12%', scrub: true },
   }));
 });
+
+startVolunteer($('#vh-demo'), still);
+startDarpan($('#dar-demo'), still);
+startHandbook($('#bvc-demo'), still);
+
+// Reels play here, inside the page, in Instagram's own player
+$$('[data-reel]').forEach(r => $('.reel-pic', r).addEventListener('click', e => {
+  if (window.top !== window) { $('strong + span', r).textContent = 'This plays right here on the live site. Previews block the player.'; return; }
+  const box = document.createElement('div'), f = document.createElement('iframe');
+  box.className = 'reel-play';
+  f.src = `https://www.instagram.com/reel/${r.dataset.reel}/embed/`;
+  f.title = $('strong', r).textContent; f.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture'; f.allowFullscreen = true;
+  box.append(f); e.currentTarget.replaceWith(box); f.focus(); ScrollTrigger.refresh();
+}));
 
 // Campaign rows: one open at a time ----------------------------------------
 const rows = $$('.camp');

@@ -1,0 +1,11 @@
+.git
+.gitignore
+.nojekyll
+.assetsignore
+.wrangler
+node_modules
+src
+package.json
+package-lock.json
+wrangler.jsonc
+README.md
