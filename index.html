@@ -1,466 +1,190 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-nav-on="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Syed Anas Quadri - Full Stack Developer</title>
-    <link rel="stylesheet" href="styles.css">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Syed Anas Quadri, full stack developer</title>
+<meta name="description" content="Full stack developer in India. I build web and Android products, and I've run the outreach, ads and content that bring in their first users.">
+<link rel="canonical" href="https://syedanasquadri.github.io/Portfolio/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Syed Anas Quadri, full stack developer">
+<meta property="og:description" content="I build the product, then go and find its users.">
+<meta property="og:url" content="https://syedanasquadri.github.io/Portfolio/">
+<meta property="og:image" content="https://syedanasquadri.github.io/Portfolio/assets/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#101317">
+<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="assets/js/main.js"></script>
 </head>
 <body>
-    <!-- Fixed Navigation -->
-    <nav class="navbar" id="navbar">
-        <div class="nav-container">
-            <div class="nav-logo">
-                <span class="logo-text">SAQ</span>
-            </div>
-            <ul class="nav-menu" id="nav-menu">
-                <li class="nav-item">
-                    <a href="#home" class="nav-link active">Home</a>
-                </li>
-                <li class="nav-item">
-                    <a href="#about" class="nav-link">About</a>
-                </li>
-                <li class="nav-item">
-                    <a href="#skills" class="nav-link">Skills</a>
-                </li>
-                <li class="nav-item">
-                    <a href="#projects" class="nav-link">Projects</a>
-                </li>
-                <li class="nav-item">
-                    <a href="#experience" class="nav-link">Experience</a>
-                </li>
-                <li class="nav-item">
-                    <a href="#contact" class="nav-link">Contact</a>
-                </li>
-            </ul>
-            <div class="hamburger" id="hamburger">
-                <span class="bar"></span>
-                <span class="bar"></span>
-                <span class="bar"></span>
-            </div>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <a class="nav-name" href="#top">Syed Anas Quadri</a>
+  <nav aria-label="Main">
+    <a href="#products">Products</a>
+    <a href="#marketing">Marketing</a>
+    <a href="#background">Background</a>
+    <a class="nav-cta" href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="main">
+
+<section class="hero" id="top" data-nav="dark">
+  <canvas id="field" aria-hidden="true"></canvas>
+  <div class="wrap hero-in">
+    <h1><span class="line"><span>I build the product,</span></span> <span class="line"><span>then go and find</span></span> <span class="line"><span>its users.</span></span></h1>
+    <p class="lead">I'm Syed Anas Quadri, a full stack developer in India. I've released an Android app that finds blood donors, and I've run the outreach, ads and content that bring small businesses their customers.</p>
+    <div class="actions">
+      <a class="btn btn-light" href="#products">See what I've built</a>
+      <a class="btn btn-line" href="mailto:syedanasquadri123@gmail.com">Email me</a>
+    </div>
+  </div>
+  <div class="wave">
+    <button class="wave-btn" id="send" type="button">Send a blood request</button>
+    <p id="wave-status" role="status">Click anywhere on the pattern. It alerts people the way my app does.</p>
+  </div>
+</section>
+
+<section class="dua" id="products" data-nav="dark">
+  <div class="dua-stage">
+    <div class="wrap dua-grid">
+      <div class="dua-copy">
+        <h2>DUA finds a blood donor nearby</h2>
+        <p class="lead">A free Android app I built and released on my own for ILM Foundation, front end and back end.</p>
+        <p class="links"><a href="https://github.com/syedanasquadri/BloodDonationAppFrontend">Code on GitHub</a> <a href="https://github.com/syedanasquadri/BloodDonationAppFrontend/releases/latest/download/DUA.apk">Download for Android</a></p>
+      </div>
+      <div class="phone">
+        <img src="assets/img/dua-find.webp" width="600" height="1267" alt="DUA screen for choosing the blood group you need">
+        <img src="assets/img/dua-request.webp" width="600" height="1267" alt="DUA emergency request form, alerting the 10 nearest matching donors" loading="lazy">
+        <img src="assets/img/dua-radar.webp" width="600" height="1267" alt="DUA live search showing 20 donors alerted within 6 km" loading="lazy">
+        <img src="assets/img/dua-accepted.webp" width="600" height="1267" alt="DUA request accepted, with buttons to call or WhatsApp the donor" loading="lazy">
+      </div>
+      <div class="dua-steps">
+        <span class="dua-bar" aria-hidden="true"><i></i></span>
+        <button type="button" class="dua-step"><strong>Pick the blood group</strong><span>Donors are matched by compatibility and sorted by distance, using Prisma and PostgreSQL.</span></button>
+        <button type="button" class="dua-step"><strong>Alert the 10 nearest</strong><span>Push notifications go out to everyone in the first group at once.</span></button>
+        <button type="button" class="dua-step"><strong>Nobody yet? Alert 10 more</strong><span>The search widens every 5 minutes. Socket.IO keeps the screen live.</span></button>
+        <button type="button" class="dua-step"><strong>Call the donor</strong><span>Phone numbers are shared only after someone accepts. Donors then rest for 3 months.</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="builds" data-nav="light">
+  <div class="wrap">
+    <h2>More things I've built</h2>
+    <div class="stack">
+      <article class="build b-vol"><div class="build-in">
+        <div class="build-copy">
+          <h3>VolunteerHub</h3>
+          <p>A platform NGOs and company CSR teams use to run volunteering. At Nineleaps I build its React and TypeScript screens and support the Node and Express back end: events, donations, QR attendance and virtual events on Google Meet.</p>
+          <p class="with">React, TypeScript, Node.js, Express</p>
         </div>
-    </nav>
+        <div class="qr" aria-hidden="true"><svg viewBox="0 0 33 33" shape-rendering="crispEdges"><path fill="currentColor" d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM8 0h1v1h-1zM9 0h1v1h-1zM10 0h1v1h-1zM13 0h1v1h-1zM14 0h1v1h-1zM16 0h1v1h-1zM17 0h1v1h-1zM18 0h1v1h-1zM21 0h1v1h-1zM22 0h1v1h-1zM26 0h1v1h-1zM27 0h1v1h-1zM28 0h1v1h-1zM29 0h1v1h-1zM30 0h1v1h-1zM31 0h1v1h-1zM32 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM11 1h1v1h-1zM13 1h1v1h-1zM14 1h1v1h-1zM18 1h1v1h-1zM19 1h1v1h-1zM20 1h1v1h-1zM26 1h1v1h-1zM32 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM10 2h1v1h-1zM11 2h1v1h-1zM13 2h1v1h-1zM14 2h1v1h-1zM16 2h1v1h-1zM21 2h1v1h-1zM24 2h1v1h-1zM26 2h1v1h-1zM28 2h1v1h-1zM29 2h1v1h-1zM30 2h1v1h-1zM32 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM9 3h1v1h-1zM10 3h1v1h-1zM11 3h1v1h-1zM12 3h1v1h-1zM14 3h1v1h-1zM16 3h1v1h-1zM18 3h1v1h-1zM20 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM26 3h1v1h-1zM28 3h1v1h-1zM29 3h1v1h-1zM30 3h1v1h-1zM32 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM11 4h1v1h-1zM13 4h1v1h-1zM15 4h1v1h-1zM16 4h1v1h-1zM22 4h1v1h-1zM23 4h1v1h-1zM26 4h1v1h-1zM28 4h1v1h-1zM29 4h1v1h-1zM30 4h1v1h-1zM32 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM9 5h1v1h-1zM10 5h1v1h-1zM13 5h1v1h-1zM14 5h1v1h-1zM15 5h1v1h-1zM16 5h1v1h-1zM17 5h1v1h-1zM18 5h1v1h-1zM19 5h1v1h-1zM21 5h1v1h-1zM24 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM29 6h1v1h-1zM30 6h1v1h-1zM31 6h1v1h-1zM32 6h1v1h-1zM9 7h1v1h-1zM10 7h1v1h-1zM12 7h1v1h-1zM13 7h1v1h-1zM14 7h1v1h-1zM15 7h1v1h-1zM16 7h1v1h-1zM23 7h1v1h-1zM0 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM9 8h1v1h-1zM10 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM17 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM23 8h1v1h-1zM24 8h1v1h-1zM25 8h1v1h-1zM28 8h1v1h-1zM30 8h1v1h-1zM31 8h1v1h-1zM32 8h1v1h-1zM0 9h1v1h-1zM2 9h1v1h-1zM3 9h1v1h-1zM4 9h1v1h-1zM8 9h1v1h-1zM9 9h1v1h-1zM11 9h1v1h-1zM12 9h1v1h-1zM13 9h1v1h-1zM14 9h1v1h-1zM15 9h1v1h-1zM17 9h1v1h-1zM18 9h1v1h-1zM19 9h1v1h-1zM21 9h1v1h-1zM22 9h1v1h-1zM23 9h1v1h-1zM28 9h1v1h-1zM29 9h1v1h-1zM30 9h1v1h-1zM31 9h1v1h-1zM32 9h1v1h-1zM0 10h1v1h-1zM6 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM11 10h1v1h-1zM12 10h1v1h-1zM13 10h1v1h-1zM15 10h1v1h-1zM16 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM23 10h1v1h-1zM24 10h1v1h-1zM25 10h1v1h-1zM28 10h1v1h-1zM29 10h1v1h-1zM30 10h1v1h-1zM31 10h1v1h-1zM32 10h1v1h-1zM0 11h1v1h-1zM1 11h1v1h-1zM3 11h1v1h-1zM4 11h1v1h-1zM5 11h1v1h-1zM10 11h1v1h-1zM11 11h1v1h-1zM12 11h1v1h-1zM13 11h1v1h-1zM18 11h1v1h-1zM20 11h1v1h-1zM21 11h1v1h-1zM22 11h1v1h-1zM23 11h1v1h-1zM25 11h1v1h-1zM26 11h1v1h-1zM27 11h1v1h-1zM30 11h1v1h-1zM31 11h1v1h-1zM32 11h1v1h-1zM1 12h1v1h-1zM2 12h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM11 12h1v1h-1zM13 12h1v1h-1zM15 12h1v1h-1zM17 12h1v1h-1zM19 12h1v1h-1zM21 12h1v1h-1zM23 12h1v1h-1zM24 12h1v1h-1zM26 12h1v1h-1zM27 12h1v1h-1zM1 13h1v1h-1zM8 13h1v1h-1zM13 13h1v1h-1zM14 13h1v1h-1zM17 13h1v1h-1zM18 13h1v1h-1zM19 13h1v1h-1zM20 13h1v1h-1zM24 13h1v1h-1zM25 13h1v1h-1zM27 13h1v1h-1zM30 13h1v1h-1zM3 14h1v1h-1zM4 14h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM8 14h1v1h-1zM10 14h1v1h-1zM13 14h1v1h-1zM14 14h1v1h-1zM15 14h1v1h-1zM17 14h1v1h-1zM19 14h1v1h-1zM20 14h1v1h-1zM21 14h1v1h-1zM22 14h1v1h-1zM26 14h1v1h-1zM27 14h1v1h-1zM30 14h1v1h-1zM0 15h1v1h-1zM3 15h1v1h-1zM5 15h1v1h-1zM7 15h1v1h-1zM9 15h1v1h-1zM14 15h1v1h-1zM16 15h1v1h-1zM18 15h1v1h-1zM20 15h1v1h-1zM23 15h1v1h-1zM25 15h1v1h-1zM27 15h1v1h-1zM28 15h1v1h-1zM29 15h1v1h-1zM30 15h1v1h-1zM32 15h1v1h-1zM0 16h1v1h-1zM1 16h1v1h-1zM2 16h1v1h-1zM3 16h1v1h-1zM5 16h1v1h-1zM6 16h1v1h-1zM10 16h1v1h-1zM12 16h1v1h-1zM15 16h1v1h-1zM16 16h1v1h-1zM20 16h1v1h-1zM22 16h1v1h-1zM24 16h1v1h-1zM25 16h1v1h-1zM26 16h1v1h-1zM27 16h1v1h-1zM28 16h1v1h-1zM29 16h1v1h-1zM1 17h1v1h-1zM5 17h1v1h-1zM7 17h1v1h-1zM10 17h1v1h-1zM11 17h1v1h-1zM12 17h1v1h-1zM13 17h1v1h-1zM15 17h1v1h-1zM17 17h1v1h-1zM18 17h1v1h-1zM19 17h1v1h-1zM20 17h1v1h-1zM25 17h1v1h-1zM26 17h1v1h-1zM28 17h1v1h-1zM30 17h1v1h-1zM32 17h1v1h-1zM6 18h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM11 18h1v1h-1zM14 18h1v1h-1zM15 18h1v1h-1zM16 18h1v1h-1zM17 18h1v1h-1zM18 18h1v1h-1zM19 18h1v1h-1zM21 18h1v1h-1zM22 18h1v1h-1zM23 18h1v1h-1zM27 18h1v1h-1zM29 18h1v1h-1zM30 18h1v1h-1zM31 18h1v1h-1zM32 18h1v1h-1zM0 19h1v1h-1zM1 19h1v1h-1zM2 19h1v1h-1zM3 19h1v1h-1zM4 19h1v1h-1zM7 19h1v1h-1zM9 19h1v1h-1zM19 19h1v1h-1zM20 19h1v1h-1zM22 19h1v1h-1zM25 19h1v1h-1zM26 19h1v1h-1zM28 19h1v1h-1zM29 19h1v1h-1zM30 19h1v1h-1zM1 20h1v1h-1zM3 20h1v1h-1zM4 20h1v1h-1zM5 20h1v1h-1zM6 20h1v1h-1zM7 20h1v1h-1zM8 20h1v1h-1zM11 20h1v1h-1zM16 20h1v1h-1zM18 20h1v1h-1zM19 20h1v1h-1zM21 20h1v1h-1zM22 20h1v1h-1zM24 20h1v1h-1zM27 20h1v1h-1zM29 20h1v1h-1zM32 20h1v1h-1zM0 21h1v1h-1zM2 21h1v1h-1zM8 21h1v1h-1zM11 21h1v1h-1zM14 21h1v1h-1zM23 21h1v1h-1zM24 21h1v1h-1zM27 21h1v1h-1zM28 21h1v1h-1zM29 21h1v1h-1zM0 22h1v1h-1zM4 22h1v1h-1zM6 22h1v1h-1zM7 22h1v1h-1zM8 22h1v1h-1zM9 22h1v1h-1zM11 22h1v1h-1zM12 22h1v1h-1zM19 22h1v1h-1zM20 22h1v1h-1zM23 22h1v1h-1zM26 22h1v1h-1zM27 22h1v1h-1zM31 22h1v1h-1zM32 22h1v1h-1zM0 23h1v1h-1zM2 23h1v1h-1zM9 23h1v1h-1zM12 23h1v1h-1zM13 23h1v1h-1zM15 23h1v1h-1zM17 23h1v1h-1zM19 23h1v1h-1zM20 23h1v1h-1zM25 23h1v1h-1zM26 23h1v1h-1zM27 23h1v1h-1zM28 23h1v1h-1zM30 23h1v1h-1zM31 23h1v1h-1zM32 23h1v1h-1zM0 24h1v1h-1zM1 24h1v1h-1zM6 24h1v1h-1zM7 24h1v1h-1zM9 24h1v1h-1zM16 24h1v1h-1zM20 24h1v1h-1zM24 24h1v1h-1zM25 24h1v1h-1zM26 24h1v1h-1zM27 24h1v1h-1zM28 24h1v1h-1zM31 24h1v1h-1zM8 25h1v1h-1zM10 25h1v1h-1zM12 25h1v1h-1zM14 25h1v1h-1zM15 25h1v1h-1zM16 25h1v1h-1zM17 25h1v1h-1zM18 25h1v1h-1zM21 25h1v1h-1zM22 25h1v1h-1zM24 25h1v1h-1zM28 25h1v1h-1zM30 25h1v1h-1zM31 25h1v1h-1zM0 26h1v1h-1zM1 26h1v1h-1zM2 26h1v1h-1zM3 26h1v1h-1zM4 26h1v1h-1zM5 26h1v1h-1zM6 26h1v1h-1zM8 26h1v1h-1zM14 26h1v1h-1zM15 26h1v1h-1zM16 26h1v1h-1zM17 26h1v1h-1zM19 26h1v1h-1zM20 26h1v1h-1zM23 26h1v1h-1zM24 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM30 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM8 27h1v1h-1zM12 27h1v1h-1zM17 27h1v1h-1zM18 27h1v1h-1zM21 27h1v1h-1zM22 27h1v1h-1zM23 27h1v1h-1zM24 27h1v1h-1zM28 27h1v1h-1zM29 27h1v1h-1zM30 27h1v1h-1zM31 27h1v1h-1zM32 27h1v1h-1zM0 28h1v1h-1zM2 28h1v1h-1zM3 28h1v1h-1zM4 28h1v1h-1zM6 28h1v1h-1zM8 28h1v1h-1zM9 28h1v1h-1zM10 28h1v1h-1zM12 28h1v1h-1zM13 28h1v1h-1zM15 28h1v1h-1zM16 28h1v1h-1zM17 28h1v1h-1zM21 28h1v1h-1zM22 28h1v1h-1zM23 28h1v1h-1zM24 28h1v1h-1zM25 28h1v1h-1zM26 28h1v1h-1zM27 28h1v1h-1zM28 28h1v1h-1zM0 29h1v1h-1zM2 29h1v1h-1zM3 29h1v1h-1zM4 29h1v1h-1zM6 29h1v1h-1zM8 29h1v1h-1zM11 29h1v1h-1zM12 29h1v1h-1zM13 29h1v1h-1zM16 29h1v1h-1zM18 29h1v1h-1zM22 29h1v1h-1zM24 29h1v1h-1zM25 29h1v1h-1zM27 29h1v1h-1zM29 29h1v1h-1zM30 29h1v1h-1zM32 29h1v1h-1zM0 30h1v1h-1zM2 30h1v1h-1zM3 30h1v1h-1zM4 30h1v1h-1zM6 30h1v1h-1zM9 30h1v1h-1zM11 30h1v1h-1zM13 30h1v1h-1zM14 30h1v1h-1zM15 30h1v1h-1zM17 30h1v1h-1zM18 30h1v1h-1zM19 30h1v1h-1zM21 30h1v1h-1zM22 30h1v1h-1zM23 30h1v1h-1zM27 30h1v1h-1zM28 30h1v1h-1zM29 30h1v1h-1zM31 30h1v1h-1zM32 30h1v1h-1zM0 31h1v1h-1zM6 31h1v1h-1zM11 31h1v1h-1zM13 31h1v1h-1zM14 31h1v1h-1zM19 31h1v1h-1zM20 31h1v1h-1zM22 31h1v1h-1zM25 31h1v1h-1zM27 31h1v1h-1zM28 31h1v1h-1zM29 31h1v1h-1zM30 31h1v1h-1zM31 31h1v1h-1zM32 31h1v1h-1zM0 32h1v1h-1zM1 32h1v1h-1zM2 32h1v1h-1zM3 32h1v1h-1zM4 32h1v1h-1zM5 32h1v1h-1zM6 32h1v1h-1zM8 32h1v1h-1zM11 32h1v1h-1zM14 32h1v1h-1zM15 32h1v1h-1zM17 32h1v1h-1zM19 32h1v1h-1zM20 32h1v1h-1zM23 32h1v1h-1zM24 32h1v1h-1zM27 32h1v1h-1zM28 32h1v1h-1zM29 32h1v1h-1z"/></svg></div>
+      </div></article>
 
-    <!-- Hero Section -->
-    <section id="home" class="hero">
-        <div class="hero-container">
-            <div class="hero-content">
-                <h1 class="hero-title">
-                    Hi, I'm <span class="highlight">Syed Anas Quadri</span>
-                </h1>
-                <h2 class="hero-subtitle">Full Stack Developer</h2>
-                <p class="hero-description">
-                    Passionate about creating innovative web applications using the MERN stack. 
-                    I build scalable, user-friendly solutions that bridge the gap between design and functionality.
-                </p>
-                <div class="hero-buttons">
-                    <a href="#projects" class="btn btn-primary">View My Work</a>
-                    <a href="#contact" class="btn btn-secondary">Get In Touch</a>
-                </div>
-            </div>
-            <div class="hero-image">
-                <div class="profile-card">
-                    <div class="profile-avatar">
-                        <i class="fas fa-user-tie"></i>
-                    </div>
-                    <div class="floating-icons">
-                        <i class="fab fa-js-square"></i>
-                        <i class="fab fa-react"></i>
-                        <i class="fab fa-node-js"></i>
-                        <i class="fab fa-html5"></i>
-                    </div>
-                </div>
-            </div>
+      <article class="build b-dar"><div class="build-in">
+        <div class="build-copy">
+          <h3>Darpan Traders</h3>
+          <p>Darpan Traders is a wholesale distributor. I set up their WhatsApp automation with AI Sensei, and I'm now building their app.</p>
+          <p class="with">AI Sensei, WhatsApp</p>
         </div>
-    </section>
+        <svg class="flow" viewBox="0 0 420 300" aria-hidden="true">
+          <g class="wires"><path d="M95 62 C190 62 190 150 250 150"/><path d="M95 150 H250"/><path d="M95 238 C190 238 190 150 250 150"/></g>
+          <g class="pulse"><path pathLength="100" d="M95 62 C190 62 190 150 250 150"/><path pathLength="100" d="M95 150 H250"/><path pathLength="100" d="M95 238 C190 238 190 150 250 150"/></g>
+          <g class="bub"><path d="M30 36h70a14 14 0 0 1 14 14v24a14 14 0 0 1-14 14H48l-18 14V88a14 14 0 0 1-14-14V50a14 14 0 0 1 14-14z"/><path d="M30 124h70a14 14 0 0 1 14 14v24a14 14 0 0 1-14 14H48l-18 14v-14a14 14 0 0 1-14-14v-24a14 14 0 0 1 14-14z"/><path d="M30 212h70a14 14 0 0 1 14 14v24a14 14 0 0 1-14 14H48l-18 14v-14a14 14 0 0 1-14-14v-24a14 14 0 0 1 14-14z"/></g>
+          <g class="dots"><path d="M36 62h58M36 150h42M36 238h52"/></g>
+          <rect x="250" y="94" width="154" height="112" rx="22"/><text x="327" y="145">Darpan</text><text x="327" y="173">Traders</text>
+        </svg>
+      </div></article>
 
-    <!-- About Section -->
-    <section id="about" class="about">
-        <div class="container">
-            <h2 class="section-title">About Me</h2>
-            <div class="about-content">
-                <div class="about-text">
-                    <p class="about-description">
-                        I'm a dedicated Full Stack Developer with expertise in the MERN stack, currently pursuing 
-                        my B.E in Electrical and Electronics Engineering at BMSIT, Bengaluru. My passion lies in 
-                        creating dynamic, responsive web applications that solve real-world problems.
-                    </p>
-                    <p class="about-description">
-                        With hands-on experience in modern web technologies, I've developed several full-featured 
-                        applications including task management systems, educational dashboards, and helpdesk solutions. 
-                        I believe in writing clean, maintainable code and following best practices in software development.
-                    </p>
-                    <div class="about-stats">
-                        <div class="stat">
-                            <h3 class="stat-number">5+</h3>
-                            <p class="stat-label">Projects Completed</p>
-                        </div>
-                        <div class="stat">
-                            <h3 class="stat-number">2+</h3>
-                            <p class="stat-label">Years Experience</p>
-                        </div>
-                        <div class="stat">
-                            <h3 class="stat-number">100%</h3>
-                            <p class="stat-label">Client Satisfaction</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="about-image">
-                    <div class="code-block">
-                        <div class="code-header">
-                            <span class="dot red"></span>
-                            <span class="dot yellow"></span>
-                            <span class="dot green"></span>
-                        </div>
-                        <div class="code-content">
-                            <div class="code-line">
-                                <span class="keyword">const</span> 
-                                <span class="variable">developer</span> = {
-                            </div>
-                            <div class="code-line indent">
-                                <span class="property">name</span>: 
-                                <span class="string">'Syed Anas Quadri'</span>,
-                            </div>
-                            <div class="code-line indent">
-                                <span class="property">skills</span>: [
-                                <span class="string">'JavaScript'</span>, 
-                                <span class="string">'React'</span>, 
-                                <span class="string">'Node'</span>],
-                            </div>
-                            <div class="code-line indent">
-                                <span class="property">passion</span>: 
-                                <span class="string">'Creating Amazing UX'</span>
-                            </div>
-                            <div class="code-line">};</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+      <article class="build b-bvc"><div class="build-in">
+        <div class="build-copy">
+          <h3>Beyond Vibe Coding</h3>
+          <p>A free handbook that teaches beginners to understand the code AI tools write for them. It has 18 lessons, and readers have come from India, Bangladesh, Malaysia and the US.</p>
+          <p class="links"><a href="https://syedanasquadri.github.io/Beyond-Vibe-Coding/">Read the handbook</a> <a href="https://github.com/syedanasquadri/Beyond-Vibe-Coding">Code on GitHub</a></p>
         </div>
-    </section>
+        <img src="assets/img/beyond-vibe-coding.webp" width="1400" height="420" loading="lazy" alt="Beyond Vibe Coding banner: from prompting AI to building real products">
+      </div></article>
+    </div>
+  </div>
+</section>
 
-    <!-- Skills Section -->
-    <section id="skills" class="skills">
-        <div class="container">
-            <h2 class="section-title">Skills & Technologies</h2>
-            <div class="skills-grid">
-                <div class="skill-category">
-                    <h3 class="category-title">
-                        <i class="fas fa-code"></i>
-                        Programming Languages
-                    </h3>
-                    <div class="skills-list">
-                        <div class="skill-item">
-                            <i class="fab fa-js-square"></i>
-                            <span>JavaScript</span>
-                        </div>
-                        <div class="skill-item">
-                            <i class="fas fa-code"></i>
-                            <span>C++</span>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="skill-category">
-                    <h3 class="category-title">
-                        <i class="fas fa-palette"></i>
-                        Frontend
-                    </h3>
-                    <div class="skills-list">
-                        <div class="skill-item">
-                            <i class="fab fa-html5"></i>
-                            <span>HTML5</span>
-                        </div>
-                        <div class="skill-item">
-                            <i class="fab fa-css3-alt"></i>
-                            <span>CSS3</span>
-                        </div>
-                        <div class="skill-item">
-                            <i class="fab fa-react"></i>
-                            <span>React</span>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="skill-category">
-                    <h3 class="category-title">
-                        <i class="fas fa-server"></i>
-                        Backend
-                    </h3>
-                    <div class="skills-list">
-                        <div class="skill-item">
-                            <i class="fab fa-node-js"></i>
-                            <span>Node.js</span>
-                        </div>
-                        <div class="skill-item">
-                            <i class="fas fa-rocket"></i>
-                            <span>Express.js</span>
-                        </div>
-                        <div class="skill-item">
-                            <i class="fas fa-cloud"></i>
-                            <span>REST APIs</span>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="skill-category">
-                    <h3 class="category-title">
-                        <i class="fas fa-database"></i>
-                        Database & Tools
-                    </h3>
-                    <div class="skills-list">
-                        <div class="skill-item">
-                            <i class="fas fa-leaf"></i>
-                            <span>MongoDB</span>
-                        </div>
-                        <div class="skill-item">
-                            <i class="fab fa-git-alt"></i>
-                            <span>Git</span>
-                        </div>
-                        <div class="skill-item">
-                            <i class="fab fa-github"></i>
-                            <span>GitHub</span>
-                        </div>
-                        <div class="skill-item">
-                            <i class="fas fa-tools"></i>
-                            <span>VS Code</span>
-                        </div>
-                        <div class="skill-item">
-                            <i class="fas fa-paper-plane"></i>
-                            <span>Postman</span>
-                        </div>
-                        <div class="skill-item">
-                            <i class="fab fa-figma"></i>
-                            <span>Figma</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+<section class="fit" id="marketing" data-nav="dark">
+  <div class="wrap fit-grid">
+    <h2>I set up an online fitness business from scratch</h2>
+    <p class="big">5 lakh<span>impressions a month (that's 500,000)</span></p>
+    <div class="fit-copy">
+      <p>My brother, Syed Awais Quadri, is a fitness influencer. I built the website, set up the coaching programme and its systems, and grew his account's reach to this number.</p>
+      <p>The site now turns visitors into enquiries, and I run his Meta ads.</p>
+      <p class="links"><a href="https://fat-to-fit.awaisquadri.workers.dev">Visit Fat to Fit</a> <a href="https://www.instagram.com/syed_awais_quadri/">See his Instagram</a></p>
+    </div>
+  </div>
+</section>
 
-    <!-- Projects Section -->
-    <section id="projects" class="projects">
-        <div class="container">
-            <h2 class="section-title">Featured Projects</h2>
-            <div class="projects-grid">
-                <div class="project-card">
-                    <div class="project-header">
-                        <div class="project-icon">
-                            <i class="fas fa-headset"></i>
-                        </div>
-                        <div class="project-links">
-                            <a href="#" class="project-link">
-                                <i class="fab fa-github"></i>
-                            </a>
-                            <a href="#" class="project-link">
-                                <i class="fas fa-external-link-alt"></i>
-                            </a>
-                        </div>
-                    </div>
-                    <h3 class="project-title">DeskPilot</h3>
-                    <p class="project-subtitle">Helpdesk Dashboard</p>
-                    <p class="project-description">
-                        A comprehensive helpdesk solution featuring dynamic ticket management with 
-                        filters for Open, Closed, and Pending tickets. Built with mobile-responsive 
-                        UI and integrated mock API using JSON server for seamless data handling.
-                    </p>
-                    <div class="project-tech">
-                        <span class="tech-tag">JavaScript</span>
-                        <span class="tech-tag">JSON Server</span>
-                        <span class="tech-tag">Responsive Design</span>
-                    </div>
-                </div>
+<section class="camps" data-nav="light">
+  <div class="wrap">
+    <h2>Campaigns, ads and content for other brands</h2>
+    <div class="camp-list">
+      <div class="camp"><h3><button type="button" aria-expanded="true" aria-controls="c1"><span>Islamicly</span><span class="res">100 leads</span><i aria-hidden="true"></i></button></h3><div class="camp-more" id="c1"><p>Collected 100 leads, then contacted them myself to get them interested in collaborating.</p></div></div>
+      <div class="camp"><h3><button type="button" aria-expanded="true" aria-controls="c2"><span>ZuggiHLX</span><span class="res">₹75,000 ad budget</span><i aria-hidden="true"></i></button></h3><div class="camp-more" id="c2"><p>Handled their quick commerce operations online from end to end, and ran the ads on a budget of around ₹75,000.</p></div></div>
+      <div class="camp"><h3><button type="button" aria-expanded="true" aria-controls="c3"><span>Boring Monkee</span><span class="res">50 leads</span><i aria-hidden="true"></i></button></h3><div class="camp-more" id="c3"><p>Ran their influencer campaign outreach and collected around 50 leads.</p></div></div>
+      <div class="camp"><h3><button type="button" aria-expanded="true" aria-controls="c4"><span>ILM Foundation</span><span class="res">Content strategy</span><i aria-hidden="true"></i></button></h3><div class="camp-more" id="c4"><p>Worked as their content strategist and consultant, and grew their reach on Instagram. I also built DUA for them.</p></div></div>
+      <div class="camp"><h3><button type="button" aria-expanded="true" aria-controls="c5"><span>Shopnix</span><span class="res">UGC ads</span><i aria-hidden="true"></i></button></h3><div class="camp-more" id="c5"><p>Made user-generated style ads, both speaking on camera and editing the final cut.</p></div></div>
+      <div class="camp"><h3><button type="button" aria-expanded="true" aria-controls="c6"><span>Tours and travel companies</span><span class="res">Video editing</span><i aria-hidden="true"></i></button></h3><div class="camp-more" id="c6"><p>Edited videos for travel brands.</p></div></div>
+    </div>
+  </div>
+</section>
 
-                <div class="project-card">
-                    <div class="project-header">
-                        <div class="project-icon">
-                            <i class="fas fa-tasks"></i>
-                        </div>
-                        <div class="project-links">
-                            <a href="#" class="project-link">
-                                <i class="fab fa-github"></i>
-                            </a>
-                            <a href="#" class="project-link">
-                                <i class="fas fa-external-link-alt"></i>
-                            </a>
-                        </div>
-                    </div>
-                    <h3 class="project-title">TaskForge</h3>
-                    <p class="project-subtitle">Full Stack Task Management App</p>
-                    <p class="project-description">
-                        A full-featured task tracker built with the MERN stack. Includes user 
-                        authentication, status-based filtering, and user-specific task lists. 
-                        Integrated MongoDB for persistent storage with RESTful API endpoints.
-                    </p>
-                    <div class="project-tech">
-                        <span class="tech-tag">React</span>
-                        <span class="tech-tag">Node.js</span>
-                        <span class="tech-tag">MongoDB</span>
-                        <span class="tech-tag">Express</span>
-                    </div>
-                </div>
+<section class="back" id="background" data-nav="light">
+  <div class="wrap back-grid">
+    <div class="back-intro">
+      <h2>Where I've worked and what I've studied</h2>
+      <p>I'm from Bidar, the home of Bidriware, where silver is set into blackened metal by hand. The pattern at the top of this page comes from there.</p>
+      <p>I use AI coding tools every day and make a point of understanding the code underneath. Right now I'm learning how to trace and evaluate LLM apps with Langfuse.</p>
+    </div>
+    <div class="back-lists">
+      <h3>Work</h3>
+      <dl>
+        <div><dt>Nineleaps</dt><dd>Full stack development intern<span>July 2026 to now</span></dd></div>
+        <div><dt>CodSoft</dt><dd>Machine learning intern<span>July to August 2025</span></dd></div>
+        <div><dt>SkillCraft</dt><dd>Web development intern<span>June to July 2025</span></dd></div>
+      </dl>
+      <h3>Training</h3>
+      <dl>
+        <div><dt>100xDevs</dt><dd>Full stack development certification</dd></div>
+        <div><dt>Tharun Speaks</dt><dd>Not Just a Video Editing Cohort: editing and social media</dd></div>
+        <div><dt>Social Media Masterclass</dt><dd>Content and social media</dd></div>
+        <div><dt>BMSIT, Bengaluru</dt><dd>B.E. in Electrical and Electronics Engineering<span>2022 to 2026</span></dd></div>
+      </dl>
+      <h3>Tools I use</h3>
+      <dl>
+        <div><dt>Front end and mobile</dt><dd>TypeScript, React, React Native, Expo, Tailwind CSS, TanStack Query</dd></div>
+        <div><dt>Back end</dt><dd>Node.js, Express, PostgreSQL, Prisma, MongoDB, Socket.IO</dd></div>
+        <div><dt>Data and AI</dt><dd>Python, Pandas, scikit-learn</dd></div>
+        <div><dt>Marketing</dt><dd>Meta ads, influencer outreach, video editing, content strategy</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
 
-                <div class="project-card">
-                    <div class="project-header">
-                        <div class="project-icon">
-                            <i class="fas fa-graduation-cap"></i>
-                        </div>
-                        <div class="project-links">
-                            <a href="#" class="project-link">
-                                <i class="fab fa-github"></i>
-                            </a>
-                            <a href="#" class="project-link">
-                                <i class="fas fa-external-link-alt"></i>
-                            </a>
-                        </div>
-                    </div>
-                    <h3 class="project-title">LearnSphere</h3>
-                    <p class="project-subtitle">Student Progress Tracker</p>
-                    <p class="project-description">
-                        An education-focused dashboard for tracking student performance using the 
-                        MERN stack. Enables teachers to manage student profiles, track grades, 
-                        and monitor academic trends with integrated data visualization tools.
-                    </p>
-                    <div class="project-tech">
-                        <span class="tech-tag">MERN Stack</span>
-                        <span class="tech-tag">Data Visualization</span>
-                        <span class="tech-tag">Dashboard</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Experience Section -->
-    <section id="experience" class="experience">
-        <div class="container">
-            <h2 class="section-title">Professional Experience</h2>
-            <div class="experience-timeline">
-                <div class="timeline-item">
-                    <div class="timeline-marker"></div>
-                    <div class="timeline-content">
-                        <div class="experience-header">
-                            <h3 class="job-title">Web Development Intern</h3>
-                            <div class="company-info">
-                                <span class="company-name">SkillCraft Technology</span>
-                                <span class="job-duration">June 2025</span>
-                            </div>
-                        </div>
-                        <div class="experience-projects">
-                            <div class="exp-project">
-                                <h4 class="exp-project-title">
-                                    <i class="fas fa-question-circle"></i>
-                                    QuizMaster – Web-based Quiz Game
-                                </h4>
-                                <ul class="exp-project-details">
-                                    <li>Designed a dynamic quiz app that renders multiple-choice questions from a question bank</li>
-                                    <li>Integrated a comprehensive scoring system and final summary page for user feedback</li>
-                                    <li>Implemented DOM manipulation for real-time feedback on user answers</li>
-                                </ul>
-                                <div class="exp-tech-stack">
-                                    <span class="tech-tag">JavaScript</span>
-                                    <span class="tech-tag">DOM Manipulation</span>
-                                    <span class="tech-tag">Interactive UI</span>
-                                </div>
-                            </div>
-                            
-                            <div class="exp-project">
-                                <h4 class="exp-project-title">
-                                    <i class="fas fa-stopwatch"></i>
-                                    TickTock – Stopwatch Web Application
-                                </h4>
-                                <ul class="exp-project-details">
-                                    <li>Built a responsive stopwatch with start, stop, and reset functionalities using JavaScript timers</li>
-                                    <li>Implemented lap-time feature and modular time formatting for enhanced user experience</li>
-                                    <li>Applied clean UI principles with custom styling and smooth button animations</li>
-                                </ul>
-                                <div class="exp-tech-stack">
-                                    <span class="tech-tag">JavaScript Timers</span>
-                                    <span class="tech-tag">Responsive Design</span>
-                                    <span class="tech-tag">CSS Animations</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="contact">
-        <div class="container">
-            <h2 class="section-title">Get In Touch</h2>
-            <div class="contact-content-centered">
-                <div class="contact-info">
-                    <h3 class="contact-subtitle">Let's Work Together</h3>
-                    <p class="contact-description">
-                        I'm always interested in new opportunities and exciting projects. 
-                        Whether you're looking for a developer, have a question, or just want to connect, 
-                        I'd love to hear from you.
-                    </p>
-                    <div class="contact-details">
-                        <div class="contact-item">
-                            <div class="contact-icon">
-                                <i class="fas fa-envelope"></i>
-                            </div>
-                            <div class="contact-text">
-                                <h4>Email</h4>
-                                <a href="mailto:syedanasquadri321@gmail.com">syedanasquadri321@gmail.com</a>
-                            </div>
-                        </div>
-                        <div class="contact-item">
-                            <div class="contact-icon">
-                                <i class="fas fa-phone"></i>
-                            </div>
-                            <div class="contact-text">
-                                <h4>Phone</h4>
-                                <a href="tel:+917022331723">+91 7022331723</a>
-                            </div>
-                        </div>
-                        <div class="contact-item">
-                            <div class="contact-icon">
-                                <i class="fas fa-map-marker-alt"></i>
-                            </div>
-                            <div class="contact-text">
-                                <h4>Location</h4>
-                                <span>Bengaluru, India</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="social-links">
-                        <a href="https://shorturl.at/zekIw" target="_blank" class="social-link">
-                            <i class="fab fa-linkedin"></i>
-                        </a>
-                        <a href="https://github.com/syedanasquadri" target="_blank" class="social-link">
-                            <i class="fab fa-github"></i>
-                        </a>
-                        <a href="mailto:syedanasquadri321@gmail.com" class="social-link">
-                            <i class="fas fa-envelope"></i>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-text">
-                    <p>&copy; 2025 Syed Anas Quadri. All rights reserved.</p>
-                </div>
-                <div class="footer-links">
-                    <a href="#home">Back to Top</a>
-                </div>
-            </div>
-        </div>
-    </footer>
-
-    <script src="script.js"></script>
+<section class="contact" id="contact" data-nav="dark">
+  <div class="wrap contact-in">
+    <h2>Need one person who can build it and get it noticed?</h2>
+    <p class="lead">I'd like to work with a small team on something people use. Tell me what you're making.</p>
+    <div class="stage" id="stage">
+      <div class="plate" aria-hidden="true"></div>
+      <canvas id="fx" aria-hidden="true"></canvas>
+      <a class="lm-btn" id="btn" href="mailto:syedanasquadri123@gmail.com">Email me</a>
+    </div>
+    <p class="links"><a href="mailto:syedanasquadri123@gmail.com">syedanasquadri123@gmail.com</a> <a href="https://www.linkedin.com/in/syed-anas-quadri-6025382ab/">LinkedIn</a> <a href="https://github.com/syedanasquadri">GitHub</a></p>
+  </div>
+  <div class="band" aria-hidden="true"></div>
+</section>
+</main>
 </body>
 </html>
