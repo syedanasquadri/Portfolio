@@ -41,6 +41,40 @@ mm.add('(min-width: 960px) and (min-height: 620px) and (prefers-reduced-motion: 
   return () => { root.classList.remove('is-live'); steps.forEach((s, i) => { s.classList.remove('on'); s.removeEventListener('click', go[i]); }); gsap.set(shots, { clearProps: 'all' }); };
 });
 
+// Phones and tablets: swiping a screen shows its step
+mm.add('(max-width: 959px)', () => {
+  const root = $('.dua'), rail = $('.phone'), shots = $$('img', rail), steps = $$('.dua-step');
+  const dots = document.createElement('div');
+  dots.className = 'dots-nav';
+  shots.forEach((im, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.ariaLabel = `Show step ${i + 1}: ${$('strong', steps[i]).textContent}`;
+    b.onclick = () => rail.scrollTo({ left: im.offsetLeft - rail.offsetLeft - (rail.clientWidth - im.clientWidth) / 2, behavior: still ? 'auto' : 'smooth' });
+    dots.append(b);
+  });
+  rail.after(dots); root.classList.add('is-swipe');
+  const sync = () => {
+    const mid = rail.getBoundingClientRect().left + rail.clientWidth / 2;
+    const gaps = shots.map(m => { const b = m.getBoundingClientRect(); return Math.abs(b.left + b.width / 2 - mid); });
+    const k = gaps.indexOf(Math.min(...gaps));
+    steps.forEach((s, i) => s.classList.toggle('on', i === k));
+    [...dots.children].forEach((d, i) => d.setAttribute('aria-current', i === k));
+  };
+  rail.addEventListener('scroll', sync, { passive: true }); sync();
+  return () => { rail.removeEventListener('scroll', sync); dots.remove(); root.classList.remove('is-swipe'); steps.forEach(s => s.classList.remove('on')); };
+});
+
+// Phone menu
+const nav = $('.nav'), menuBtn = $('.menu-btn');
+const menu = open => {
+  nav.classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', open);
+  menuBtn.textContent = open ? 'Close' : 'Menu'; document.documentElement.style.overflow = open ? 'hidden' : '';
+};
+menuBtn.addEventListener('click', () => menu(!nav.classList.contains('open')));
+$$('.nav a').forEach(a => a.addEventListener('click', () => menu(false)));
+addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { menu(false); menuBtn.focus(); } });
+matchMedia('(min-width: 820px)').addEventListener('change', () => menu(false));
+
 // Stacked builds: the covered card steps back as the next one arrives -------
 mm.add('(min-width: 960px) and (min-height: 700px) and (prefers-reduced-motion: no-preference)', () => {
   const cards = $$('.build');
