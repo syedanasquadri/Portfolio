@@ -264,5 +264,5 @@ dt{font-weight:600}dd{margin:0}dd span{display:block;color:var(--ink-2)}
    54px header, so the player is made 1.4222x wider than the frame and shifted to fit. */
 .reel-frame{position:relative;aspect-ratio:9/16;overflow:hidden;border-radius:var(--r);background:#000;container-type:inline-size}
 .reel-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.reel-frame iframe{position:absolute;top:-54px;left:-21.11%;width:142.22%;max-width:none;height:calc(177.78cqw + 320px);border:0;background:transparent}
+.reel-frame iframe{position:absolute;top:-54px;left:-21.11%;width:142.22%;max-width:none;height:calc(177.78cqw + 320px);border:0;background:transparent;transform:scale(1.012);transform-origin:50% calc(54px + 88.89cqw)}
 @media(max-width:559px){.videos-grid{grid-template-columns:1fr}.reel{width:100%;max-width:330px;margin-inline:auto}}

@@ -6,6 +6,6 @@ A static site: HTML, CSS, three.js and GSAP. The hero runs the same rule as my b
 
 ## Change it
 
-- Text is in `index.html`, colours and layout in `styles.css`. No build needed for these.
+- Text is in `index.html`, colours and layout in `styles.css`. After changing `styles.css`, run `npm run build` so browsers pick up the new version.
 - Scripts are in `src/`. After changing them, run `npm install` once, then `npm run build`, and commit `assets/js`.
 - `npm run dev` serves the site locally.
