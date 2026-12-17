@@ -7,7 +7,7 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 
 // A bidri-style field: silver pieces set into blackened metal. Sending a request
 // runs the rule DUA uses: alert the 10 nearest, then 10 more, a little farther out.
-const WAVE = 10, WAVES = 4, WAVE_GAP = 0.95;
+const WAVE = 10, WAVES = 4, WAVE_GAP = 1.9;
 
 const SILVER = new Color('#c3ccd2'), ALERT = new Color('#d4152f'), YES = new Color('#ffffff');
 
@@ -201,7 +201,7 @@ export function startHero({ canvas, host, onState, still }) {
     const p = at(b.left + b.width * (small ? 0.5 : 0.74), b.top + b.height * (small ? 0.8 : 0.5));
     if (p) send(p.x, p.y);
   };
-  if (still) { step(0); renderer.render(scene, cam); } else setTimeout(sendCentre, 2600);
+  if (still) { step(0); renderer.render(scene, cam); }
   next();
   return { send: sendCentre };
 }

@@ -14,7 +14,7 @@
   --r:20px;
 }
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%}
 body{font:400 1.125rem/1.5 "Anek Latin",system-ui,sans-serif;color:var(--ink);background:var(--silver);overflow-x:clip;-webkit-font-smoothing:antialiased}
 img,svg,canvas{display:block;max-width:100%}
 a{color:inherit}
@@ -36,11 +36,12 @@ h3{font-size:clamp(1.8rem,3vw,2.9rem)}
 [data-nav-on=light] .nav{color:var(--ink)}
 .nav a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
 .nav .nav-name{padding:0 20px;min-height:52px;margin-left:-20px;border-radius:99px;background:rgb(16 19 23/.62);backdrop-filter:blur(14px);color:#fff;font-weight:620;font-stretch:112%;letter-spacing:-.01em}
-.nav nav{display:flex;gap:4px;padding:4px;border-radius:99px;background:rgb(16 19 23/.62);color:#fff;backdrop-filter:blur(14px)}
+.nav nav{position:relative;display:flex;gap:4px;padding:4px;border-radius:99px;background:rgb(16 19 23/.62);color:#fff;backdrop-filter:blur(14px)}
 .nav nav a{padding:0 18px;border-radius:99px;transition:background .2s}
+.nav nav a{position:relative;z-index:1}
 .nav nav a:hover{background:rgb(255 255 255/.14)}
-.nav nav .nav-cta{background:#fff;color:var(--ink);font-weight:560}
-.nav nav .nav-cta:hover{background:var(--silver)}
+.nav nav a[aria-current]{color:var(--ink);background:none}
+.nav-pill{position:absolute;left:0;top:4px;bottom:4px;width:0;border-radius:99px;background:#fff;opacity:0;transition:transform .35s cubic-bezier(.3,.7,.2,1),width .35s cubic-bezier(.3,.7,.2,1),opacity .2s}
 
 .menu-btn{display:none}
 /* hero */
@@ -58,9 +59,9 @@ h3{font-size:clamp(1.8rem,3vw,2.9rem)}
 .btn-light{background:#fff;color:var(--ink)}.btn-light:hover{background:var(--silver)}
 .btn-line{box-shadow:inset 0 0 0 1.5px rgb(255 255 255/.5)}.btn-line:hover{background:#fff;color:var(--ink)}
 .wave{position:absolute;right:var(--gut);bottom:32px;display:flex;align-items:center;gap:18px;padding:8px 24px 8px 8px;border-radius:99px;background:rgb(16 19 23/.82);backdrop-filter:blur(10px);cursor:default}
-.wave-btn{min-height:46px;padding:0 20px;border-radius:99px;background:#c5172e;color:#fff;font-weight:560;white-space:nowrap;transition:background .2s,transform .12s}
+.wave-btn{min-height:46px;padding:0 20px;border-radius:99px;background:#c5172e;color:#fff;font-weight:560;white-space:nowrap;min-width:7.6em;text-align:center;transition:background .2s,transform .12s}
 .wave-btn:hover{background:#dc2740}.wave-btn:active{transform:scale(.97)}
-#wave-status{line-height:1.25;font-size:1rem;width:17.5em;text-wrap:balance;font-variant-numeric:tabular-nums}
+#wave-status{line-height:1.25;font-size:1rem;width:19.5em;text-wrap:balance;font-variant-numeric:tabular-nums}
 .no-gl .wave{display:none}
 
 /* DUA */
@@ -206,7 +207,9 @@ dt{font-weight:600}dd{margin:0}dd span{display:block;color:var(--ink-2)}
   .nav.open{color:#fff}
   .nav nav{visibility:hidden;opacity:0;position:fixed;inset:0;height:100dvh;border-radius:0;background:var(--metal);backdrop-filter:none;flex-direction:column;justify-content:center;gap:4px;padding:72px var(--gut) 32px;transition:opacity .25s,visibility .25s;overflow:auto}
   .nav.open nav{visibility:visible;opacity:1}
-  .nav nav a,.nav nav .nav-cta{padding:0;background:none;color:#fff;font-size:min(10vw,2.6rem);font-weight:560;font-stretch:118%;letter-spacing:-.025em;min-height:60px;line-height:1.1}
+  .nav-pill{display:none}
+  .nav nav a[aria-current]{color:#fff;text-decoration:underline 3px;text-underline-offset:.2em}
+  .nav nav a{padding:0;background:none;color:#fff;font-size:min(10vw,2.6rem);font-weight:560;font-stretch:118%;letter-spacing:-.025em;min-height:60px;line-height:1.1}
   .videos{padding-block:88px}
   .videos-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 14px}
   .reel strong{font-size:1.2rem}.reel strong+span{font-size:1rem;line-height:1.35}
@@ -218,7 +221,7 @@ dt{font-weight:600}dd{margin:0}dd span{display:block;color:var(--ink-2)}
   .actions{margin-top:22px}.btn{min-height:50px;padding:0 20px}
   .wave{left:var(--gut);right:var(--gut);bottom:20px;gap:14px;padding-right:18px}
   .wave-btn{padding:0 16px}
-  #wave-status{font-size:.95rem;width:auto}
+  #wave-status{font-size:.95rem;width:auto;flex:1;min-height:3.75em;display:grid;align-items:center}
   .dua-stage,.builds,.fit,.camps,.contact{padding-top:88px}
   .contact{padding-bottom:56px}.foot-cols{padding-block:52px 40px}
   .builds,.fit,.back{padding-bottom:88px}
@@ -227,7 +230,7 @@ dt{font-weight:600}dd{margin:0}dd span{display:block;color:var(--ink-2)}
   .camp-more p{padding-right:0}
 }
 @media(max-width:359px){.wave{border-radius:28px;flex-direction:column;align-items:stretch;padding:8px 8px 14px;gap:8px}.wave-btn{text-align:center}#wave-status{text-align:center}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.flow .pulse{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.flow .pulse{display:none}}
 
 /* phones and tablets: swipe the DUA screens, the matching step shows below */
 @media(max-width:959px){
