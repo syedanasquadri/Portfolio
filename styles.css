@@ -232,3 +232,5 @@ dt{font-weight:600}dd{margin:0}dd span{display:block;color:var(--ink-2)}
 }
 @media(min-width:960px){.dots-nav{display:none}}
 @media(max-height:560px) and (min-width:820px){.hero{height:auto}.hero-in{padding-block:90px 110px}}
+.camps-lead{margin-top:22px}
+@media(min-width:820px) and (max-width:1180px){.hero .lead{max-width:min(30em,56vw)}}
