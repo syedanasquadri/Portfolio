@@ -129,15 +129,9 @@ startVolunteer($('#vh-demo'), still);
 startDarpan($('#dar-demo'), still);
 startHandbook($('#bvc-demo'), still);
 
-// Reels play here, inside the page, in Instagram's own player
-$$('[data-reel]').forEach(r => $('.reel-pic', r).addEventListener('click', e => {
-  if (window.top !== window) { $('strong + span', r).textContent = 'This plays right here on the live site. Previews block the player.'; return; }
-  const box = document.createElement('div'), f = document.createElement('iframe');
-  box.className = 'reel-play';
-  f.src = `https://www.instagram.com/reel/${r.dataset.reel}/embed/`;
-  f.title = $('strong', r).textContent; f.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture'; f.allowFullscreen = true;
-  box.append(f); e.currentTarget.replaceWith(box); f.focus(); ScrollTrigger.refresh();
-}));
+// Reels play in the page. Previews that frame this site block the player, so show the picture there.
+if (window.top !== window) $$('.reel-frame iframe').forEach(f => f.remove());
+
 
 // Campaign rows: one open at a time ----------------------------------------
 const rows = $$('.camp');
