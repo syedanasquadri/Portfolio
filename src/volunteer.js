@@ -1,32 +1,19 @@
 import gsap from 'gsap';
+import { stepper } from './stepper.js';
 
-// VolunteerHub card: one sample event screen goes through the four jobs.
+// VolunteerHub: one sample event screen goes through the four jobs.
 // Design draws it, Build fills it in, AI clean-up wipes the generic look away, Testing uses it.
-const SAY = [
-  'I lay out the screens before building them.',
-  'I build them in React, TypeScript and Node.js.',
-  'I replace the generic AI look with clear, careful design.',
-  'I use every feature and fix what breaks.',
-];
-
-export function startVolunteer(root, still) {
-  const q = gsap.utils.selector(root);
-  const steps = q('.vh-steps button'), say = q('.vh-say')[0], bars = q('.vh-steps i');
-  let now = -1;
-  const step = i => {
-    if (i === now) return;
-    now = i; say.textContent = SAY[i];
-    steps.forEach((b, k) => b.setAttribute('aria-pressed', k === i));
-  };
-
-  const tl = gsap.timeline({ paused: true, repeat: 2, repeatDelay: 1.6, defaults: { ease: 'power3.out' }, onUpdate: () => {
-    const t = tl.time(), l = tl.labels, at = [l.design, l.build, l.clean, l.test, tl.duration()];
-    let k = 3; while (k && t < at[k]) k--;
-    step(k);
-    bars.forEach((b, i) => { b.style.transform = `scaleX(${gsap.utils.clamp(0, 1, (t - at[i]) / (at[i + 1] - at[i]))})`; });
-  } });
-
-  const wires = q('.wire > *'), cur = q('.cursor'), pen = q('.pen');
+export const startVolunteer = (root, still) => stepper(root, {
+  still,
+  names: ['design', 'build', 'clean', 'test'],
+  say: [
+    'I lay out the screens before building them.',
+    'I build them in React, TypeScript and Node.js.',
+    'I replace the generic AI look with clear, careful design.',
+    'I use every feature and fix what breaks.',
+  ],
+  build(tl, q) {
+    const wires = q('.wire > *'), cur = q('.cursor'), pen = q('.pen');
   gsap.set(wires, { strokeDasharray: 1, strokeDashoffset: 1 });
   gsap.set(q('.slop-p'), { transformOrigin: '50% 50%' });
   gsap.set(q('.tick, .new-face'), { transformOrigin: '50% 50%', scale: 0 });
@@ -64,18 +51,5 @@ export function startVolunteer(root, still) {
     .to(q('.t3'), { scale: 1, duration: 0.4, ease: 'back.out(3)' }, '<0.25')
     .to(cur, { x: 430, y: 400, opacity: 0, duration: 0.5, ease: 'power2.in' }, '+=0.3')
     .to({}, { duration: 0.5 });
-
-  const starts = () => [0, tl.labels.build, tl.labels.clean, tl.labels.test];
-  const ends = () => [tl.labels.build - 0.05, tl.labels.clean - 0.05, tl.labels.test - 0.05, tl.duration()];
-  if (still) tl.time(tl.duration());
-  steps.forEach((b, i) => b.addEventListener('click', () => {
-    if (still) tl.time(ends()[i]);
-    else { if (tl.totalProgress() === 1) tl.restart(); tl.time(starts()[i]); tl.play(); }
-  }));
-  if (!still) {
-    tl.time(0); step(0);
-    new IntersectionObserver(([e]) => {
-      if (!e.isIntersecting) tl.pause(); else if (tl.totalProgress() < 1) tl.play();
-    }, { threshold: 0.5 }).observe(root.querySelector('svg'));
-  }
-}
+  },
+});
