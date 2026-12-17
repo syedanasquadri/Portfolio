@@ -234,3 +234,6 @@ dt{font-weight:600}dd{margin:0}dd span{display:block;color:var(--ink-2)}
 @media(max-height:560px) and (min-width:820px){.hero{height:auto}.hero-in{padding-block:90px 110px}}
 .camps-lead{margin-top:22px}
 @media(min-width:820px) and (max-width:1180px){.hero .lead{max-width:min(30em,56vw)}}
+/* browsers without WebGL get a flat version of the pattern */
+.hero.no-gl::before{content:"";position:absolute;inset:0;background:url(assets/img/band.svg) 0 0/152px 132px;-webkit-mask:linear-gradient(90deg,transparent 58%,#000 82%);mask:linear-gradient(90deg,transparent 58%,#000 82%);opacity:.8}
+@media(max-width:819px){.hero.no-gl::before{-webkit-mask:linear-gradient(transparent 62%,#000 78%);mask:linear-gradient(transparent 62%,#000 78%)}}
