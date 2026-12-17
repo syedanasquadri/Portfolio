@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { startVolunteer } from './volunteer.js';
 gsap.registerPlugin(ScrollTrigger);
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -121,6 +122,8 @@ mm.add('(min-width: 960px) and (min-height: 700px) and (prefers-reduced-motion: 
     scrollTrigger: { trigger: cards[i + 1], start: 'top 90%', end: 'top 12%', scrub: true },
   }));
 });
+
+startVolunteer($('.vh'), still);
 
 // Campaign rows: one open at a time ----------------------------------------
 const rows = $$('.camp');

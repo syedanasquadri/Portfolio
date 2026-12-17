@@ -103,9 +103,6 @@ h3{font-size:clamp(1.8rem,3vw,2.9rem)}
 .b-bvc .build-in{background:#000;color:#fff}
 .b-bvc .links a{color:var(--gold)}
 .b-bvc img{width:100%;height:auto;border-radius:12px}
-.tiles{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%}
-.tiles li{background:#fff;color:#1f4468;border-radius:16px;padding:clamp(18px,2vw,28px);font-weight:560;font-stretch:108%;font-size:clamp(1.1rem,1.5vw,1.4rem);line-height:1.15;display:grid;gap:clamp(20px,3vw,44px)}
-.tiles svg{width:clamp(38px,4vw,54px);fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
 .flow{width:min(100%,520px);justify-self:center;font:600 24px "Anek Latin",sans-serif}
 .flow .wires path{fill:none;stroke:#231603;stroke-opacity:.3;stroke-width:3}
 .flow .pulse path{fill:none;stroke:#231603;stroke-width:5;stroke-linecap:round;stroke-dasharray:10 110;animation:run 3s linear infinite}
@@ -251,5 +248,24 @@ dt{font-weight:600}dd{margin:0}dd span{display:block;color:var(--ink-2)}
 /* browsers without WebGL get a flat version of the pattern */
 .hero.no-gl::before{content:"";position:absolute;inset:0;background:url(assets/img/band.svg) 0 0/152px 132px;-webkit-mask:linear-gradient(90deg,transparent 58%,#000 82%);mask:linear-gradient(90deg,transparent 58%,#000 82%);opacity:.8}
 @media(max-width:819px){.hero.no-gl::before{-webkit-mask:linear-gradient(transparent 62%,#000 78%);mask:linear-gradient(transparent 62%,#000 78%)}}
-.tiles small{display:block;font-size:1rem;font-weight:400;font-stretch:100%;line-height:1.3;margin-top:6px;color:#46505a}
-.tiles li{align-content:start}.foot-name{min-height:44px}
+.foot-name{min-height:44px}
+
+/* VolunteerHub: one screen, four jobs */
+.vh{width:100%}
+.vh svg{width:100%;height:auto;overflow:visible;font-family:"Anek Latin",sans-serif;font-stretch:108%}
+.vh .sheet{fill:#fff}
+.vh .wire>*{fill:none;stroke:#1f4468;stroke-width:2.5}
+.vh .join-b,.vh .wipe,.vh .pen,.vh .cursor{opacity:0}
+.vh .wipe{stroke:#e2a93b;stroke-width:5}
+.vh .pen{fill:#e2a93b;stroke:#14181d;stroke-width:2.5;stroke-linejoin:round}
+.vh .cursor{fill:#14181d;stroke:#fff;stroke-width:2.5;stroke-linejoin:round}
+.vh .ticks circle{fill:#17794b;stroke:#fff;stroke-width:2.5}.vh .ticks path{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.vh-say{margin:18px 0 8px;min-height:1.4em;line-height:1.4}
+.vh-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0 12px}
+.vh-steps button{position:relative;min-height:48px;padding:0 0 6px;color:#b9cde0;transition:color .25s}
+.vh-steps b{font-weight:560;white-space:nowrap}
+.vh-steps button:hover,.vh-steps button[aria-pressed=true]{color:#fff}
+.vh-steps button::after,.vh-steps i{content:"";position:absolute;left:0;right:0;bottom:4px;height:3px;border-radius:3px;background:rgb(255 255 255/.25)}
+.vh-steps i{background:#fff;z-index:1;transform:scaleX(0);transform-origin:0 50%}
+@media(max-width:559px){.vh-steps{grid-template-columns:1fr 1fr}.vh-say{min-height:2.8em}}
+@media(min-width:960px){.vh{max-width:max(340px,66vh);justify-self:center}}
