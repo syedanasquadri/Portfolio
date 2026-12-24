@@ -11,6 +11,7 @@ My personal site: the products I've built, and the marketing work that finds the
 - **An opening screen you can play with.** The 3D pattern runs the same rule as [DUA](https://github.com/syedanasquadri/BloodDonationAppFrontend), my blood donor app: alert the 10 nearest donors, then 10 more, farther out each time. Its look comes from Bidriware, the silver-inlay craft of my home town, Bidar.
 - **A walk through DUA.** Scroll on a computer, or swipe on a phone, to step through the real app screens.
 - **Animated project cards.** Each one tells a short story in four steps, and you can click any step to jump to it.
+- **Real footage of newer projects.** A recorded tour from Explain My App, plus screens from the BMSIT&M campus game and Speckly.
 - **Reels that play on the page.**
 - **Made for every screen.** It adapts to phones, works with a keyboard, reduces animation for people who ask their device for less motion, and shows a flat pattern where 3D isn't available.
 

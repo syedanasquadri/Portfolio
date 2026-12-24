@@ -129,6 +129,18 @@ startVolunteer($('#vh-demo'), still);
 startDarpan($('#dar-demo'), still);
 startHandbook($('#bvc-demo'), still);
 
+// Explain My App: the tour recording plays while it is on screen, until someone pauses it
+{
+  const clip = $('.clip video'), btn = $('.clip-btn');
+  let paused = still;
+  const label = () => { btn.textContent = clip.paused ? 'Play tour' : 'Pause tour'; };
+  clip.addEventListener('play', label); clip.addEventListener('pause', label);
+  btn.addEventListener('click', () => { paused = !clip.paused; paused ? clip.pause() : clip.play().catch(() => {}); });
+  new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) clip.pause(); else if (!paused) clip.play().catch(() => {});
+  }, { threshold: 0.4 }).observe(clip);
+}
+
 // Reels play in the page with Instagram's player. Some networks block Instagram and put another
 // page in its place, so the picture stays on top until the player itself reports in.
 if (window.top === window) {

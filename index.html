@@ -15,8 +15,8 @@
 <meta name="theme-color" content="#101317">
 <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=94ddd0ab">
-<script type="module" src="assets/js/main.js?v=9066f32b"></script>
+<link rel="stylesheet" href="styles.css?v=725e5307">
+<script type="module" src="assets/js/main.js?v=e66c959b"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -81,6 +81,30 @@
   <div class="wrap">
     <h2>More things I've built</h2>
     <div class="stack">
+      <article class="build b-ema"><div class="build-in">
+        <div class="build-copy">
+          <h3>Explain My App</h3>
+          <p class="claim">AI wrote your app. This shows you how it works.</p>
+          <p>I built an open-source MCP server for Claude Code and Cursor. Ask how login works, and it opens an animated 3D tour made from your own code, in your app's colours.</p>
+          <p>It checks every file and line the AI points to, hides passwords and keys it recognises, and shows any security problem the AI spots. The first version covers Google sign-in.</p>
+          <p class="links"><a href="https://github.com/syedanasquadri/explain-my-app">Code on GitHub</a></p>
+        </div>
+        <div class="shot clip">
+          <video src="assets/img/explain-tour.mp4" poster="assets/img/explain-tour.webp" width="840" height="494" muted loop playsinline preload="none" aria-label="A tour of Google sign-in: a yellow ID card travels between a phone, Google, a server and a database"></video>
+          <button class="clip-btn" type="button">Play tour</button>
+        </div>
+      </div></article>
+
+      <article class="build b-ride"><div class="build-in">
+        <div class="build-copy">
+          <h3>Ride through BMSIT&amp;M</h3>
+          <p>I turned my college campus into a 3D game you can play in the browser. Cycle in through the main gate, find all 13 spots and finish at the canteen.</p>
+          <p>I traced the layout from a satellite view and built it with React Three Fiber and Rapier physics. It has a joystick for phones. My LinkedIn post about it got around 7,000 impressions.</p>
+          <p class="links"><a href="https://syedanasquadri.github.io/bmsit-campus-ride/">Play the game</a> <a href="https://github.com/syedanasquadri/bmsit-campus-ride">Code on GitHub</a></p>
+        </div>
+        <a class="shot" href="https://syedanasquadri.github.io/bmsit-campus-ride/"><img src="assets/img/campus-ride.webp" width="960" height="600" loading="lazy" alt="Play the game: a cyclist riding up to the Kuteera canteen, with a map and a count of spots found"></a>
+      </div></article>
+
       <article class="build b-vol"><div class="build-in">
         <div class="build-copy">
           <h3>VolunteerHub</h3>
@@ -129,6 +153,19 @@
           <div class="vh-steps" role="group" aria-label="What I did on VolunteerHub">
             <button type="button"><b>Design</b><i></i></button><button type="button"><b>Build</b><i></i></button><button type="button"><b>AI clean-up</b><i></i></button><button type="button"><b>Testing</b><i></i></button>
           </div>
+        </div>
+      </div></article>
+
+      <article class="build b-spk"><div class="build-in">
+        <div class="build-copy">
+          <h3>Speckly</h3>
+          <p>I kept saving videos, articles and posts across five apps and never going back to them. Speckly puts them in one feed you scroll like social media.</p>
+          <p>Paste a link and it fetches the title and picture. Then search, filter by topic, double-tap to heart, or share your collection with a public link. Built with React, Express and MongoDB.</p>
+          <p class="links"><a href="https://github.com/syedanasquadri/Speckly">Code on GitHub</a></p>
+        </div>
+        <div class="pair">
+          <img src="assets/img/speckly-feed.webp" width="560" height="1212" loading="lazy" alt="Speckly on a phone: a search bar, topic bubbles and the first saved video">
+          <img src="assets/img/speckly-heart.webp" width="560" height="1212" loading="lazy" alt="Double-tapping a saved article in Speckly to heart it">
         </div>
       </div></article>
 
@@ -269,9 +306,9 @@
       </dl>
       <h3>Tools I use</h3>
       <dl>
-        <div><dt>Front end and mobile</dt><dd>TypeScript, React, React Native, Expo, Tailwind CSS, TanStack Query</dd></div>
+        <div><dt>Front end and mobile</dt><dd>TypeScript, React, React Native, Expo, Tailwind CSS, TanStack Query, Three.js, React Three Fiber, GSAP</dd></div>
         <div><dt>Back end</dt><dd>Node.js, Express, PostgreSQL, Prisma, MongoDB, Socket.IO, Google Cloud Console</dd></div>
-        <div><dt>Data and AI</dt><dd>Python, Pandas, scikit-learn</dd></div>
+        <div><dt>Data and AI</dt><dd>Model Context Protocol (MCP), Python, Pandas, scikit-learn</dd></div>
         <div><dt>Marketing</dt><dd>Meta ads, influencer outreach, video editing, content strategy, Notion systems</dd></div>
       </dl>
     </div>
